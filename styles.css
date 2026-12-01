@@ -479,3 +479,10 @@ footer { padding:3.5rem 4vw; border-top:1px solid var(--border); display:flex; j
     padding-top: 2rem !important;
   }
 }
+
+/* Keep the desktop menu on one line now that it has an Event photos link */
+.nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav { gap: 1.1rem; font-size: .76rem; }
+  .nav-cta { padding: .65rem .8rem; }
+}
