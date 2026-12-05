@@ -160,20 +160,39 @@
     var next = 6, num = 60, tvOn = false;
     var tio = new IntersectionObserver(function (es) { tvOn = es[0].isIntersecting; }, { threshold: 0.2 });
     tio.observe(tv);
-    setInterval(function () {
-      if (!tvOn || document.hidden) return;
+    // The screen alternates: photo collage, new photos, then the description slide.
+    var dots = document.createElement("span");
+    dots.className = "tv-dots";
+    dots.innerHTML = "<i class='on'></i><i></i><i></i>";
+    $(".tv-screen", tv).appendChild(dots);
+    var step = 0, timer;
+    function newPhotos() {
       polas.forEach(function (p, i) {
         setTimeout(function () {
           p.classList.add("out");
           setTimeout(function () {
             $("img", p).src = src(pool[next++ % pool.length]);
             var n = ("000" + (num++)).slice(-4);
-            $("figcaption", p).textContent = "#" + n + " \u00b7 DSC_" + (7810 + num * 7);
-            p.classList.remove("out");
+            $("figcaption", p).textContent = "#" + n + " · DSC_" + (7810 + num * 7);
+            p.classList.toggle("out", false);
           }, 650);
         }, i * 140);
       });
-    }, 6500);
+    }
+    function show(k) {
+      step = k % 3;
+      tv.classList.toggle("info", step === 2);
+      if (step === 1) newPhotos();
+      $$("i", dots).forEach(function (d, i) { d.classList.toggle("on", i === step); });
+      clearTimeout(timer);
+      timer = setTimeout(tick, step === 2 ? 11000 : 6500);
+    }
+    function tick() {
+      if (!tvOn || document.hidden) { timer = setTimeout(tick, 1000); return; }
+      show(step + 1);
+    }
+    timer = setTimeout(tick, 6500);
+    tv.addEventListener("click", function () { show(step === 2 ? 0 : 2); });
   }
 
   // ---------- chat plays out ----------
