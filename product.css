@@ -455,6 +455,24 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .adm-feed li { display: grid; grid-template-columns: 90px 1fr auto; gap: .6rem; padding: .45rem 0; border-top: 1px solid rgba(244,239,230,.08); }
 .adm-feed em { font-style: normal; color: rgba(244,239,230,.6); }
 .adm-feed i { font-style: normal; color: #b8c9a3; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.adm-tiles-4 { grid-template-columns: repeat(4, 1fr); }
+.adm-tiles-4 b { font-size: 1.35rem; }
+.adm-chart small, .adm-health { font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,230,.5); }
+.adm-bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: .5rem; border-bottom: 1px solid rgba(244,239,230,.15); }
+.adm-bars i { flex: 1; height: var(--h); background: linear-gradient(var(--gold), rgba(201,169,104,.45)); }
+.adm-axis { display: flex; justify-content: space-between; font-size: .6rem; color: rgba(244,239,230,.4); margin-top: .3rem; }
+.adm-health { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; letter-spacing: .06em; text-transform: none; font-size: .7rem; color: rgba(244,239,230,.65); }
+.adm-health i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #8fa27a; margin-right: .45rem; }
+.adm-seg { display: inline-flex; border: 1px solid rgba(201,169,104,.35); }
+.adm-seg span { padding: .45rem .9rem; color: rgba(244,239,230,.55); font-size: .72rem; }
+.adm-seg span.on { background: var(--gold); color: var(--night); font-weight: 700; }
+.adm-ok::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8fa27a; margin-right: .55rem; }
+.adm-gw { list-style: none; margin: 0 0 1rem; padding: 0; }
+.adm-gw li { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: .8rem; padding: .5rem .7rem; border: 1px solid rgba(244,239,230,.08); margin-bottom: .35rem; }
+.adm-gw li.on { border-color: rgba(201,169,104,.5); background: rgba(201,169,104,.08); }
+.adm-gw b { font-weight: 600; color: #f4efe6; }
+.adm-gw em { font-style: normal; color: rgba(244,239,230,.55); font-size: .72rem; }
+.adm-gw li:not(.on) .adm-pill { opacity: .7; }
 .adm-dots { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); display: flex; gap: .4rem; }
 .adm-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(244,239,230,.25); transition: background .3s; }
 .adm-dots i.on { background: var(--gold); }
@@ -462,7 +480,7 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 @media (max-width: 900px) {
   .setup-wrap { grid-template-columns: 1fr; }
   .setup-wrap { gap: 1rem; }
-  .setup-steps { grid-template-columns: repeat(6, 1fr); gap: .25rem; }
+  .setup-steps { grid-template-columns: repeat(8, 1fr); gap: .25rem; }
   .setup-steps b, .setup-steps .on em { display: none; }
   .setup-steps button { grid-template-columns: 1fr; border-left: 0; border-top: 2px solid rgba(37,35,31,.12); padding: .6rem .3rem; text-align: center; }
   .setup-steps span { grid-row: auto; padding: 0; }
@@ -473,8 +491,11 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
   .adm-main { padding: 1.1rem 1rem 2.2rem; min-height: 360px; }
   .adm-up li { grid-template-columns: 96px 1fr 30px; }
   .adm-tiles b { font-size: 1.25rem; }
+  .adm-tiles-4 { grid-template-columns: 1fr 1fr; }
   .adm-feed li { grid-template-columns: 1fr auto; }
   .adm-feed span { display: none; }
+  .adm-gw li { grid-template-columns: 1fr auto; gap: .5rem; }
+  .adm-gw em { display: none; }
 }
 
 .motion .adm-panel.on > * { animation: admIn .6s cubic-bezier(.16,1,.3,1) both; }
@@ -488,6 +509,10 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .motion .adm-panel.on .adm-up li:nth-child(4) b::after { animation-delay: 1.2s; }
 .motion .adm-panel.on .adm-qr path { stroke-dasharray: 400; animation: admDraw 1.6s ease .2s both; }
 .motion .adm-panel.on .adm-swatches i.pick { animation: admPick .6s ease .6s both; }
+.motion .adm-panel.on .adm-bars i { animation: admGrow 1.2s cubic-bezier(.16,1,.3,1) both; }
+.motion .adm-panel.on .adm-bars i:nth-child(n+4) { animation-delay: .15s; }
+.motion .adm-panel.on .adm-bars i:nth-child(n+7) { animation-delay: .3s; }
+@keyframes admGrow { from { height: 0; } }
 @keyframes admIn { from { opacity: 0; transform: translateY(10px); } }
 @keyframes admFill { from { width: 0; } }
 @keyframes admDraw { from { stroke-dashoffset: 400; opacity: .2; } }
