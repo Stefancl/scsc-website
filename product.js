@@ -1,0 +1,218 @@
+// For-photographers page: hero phone demo, chaos-to-sorted scene, tilting live dashboard with
+// count-ups, a chat that plays out, icons that draw, card tilt and glare, and an aperture
+// companion that follows you down the page. Needs motion.js. Nothing runs for reduced motion.
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function rand(seed) { var x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+  function onVisible(el, cb, threshold) {
+    if (!el) return;
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); cb(); } }, { threshold: threshold || 0.3 });
+    io.observe(el);
+  }
+
+  var frames = [], layouts = [], ticking = false;
+  function frame() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; frames.forEach(function (f) { f(); }); });
+  }
+  function layout() { layouts.forEach(function (f) { f(); }); frame(); }
+  window.addEventListener("scroll", frame, { passive: true });
+  window.addEventListener("resize", layout);
+
+  // ---------- hero: phone and chips arrive, then the gallery searches for numbers ----------
+  var hero = $(".p-hero");
+  if (hero) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add("go"); }); });
+    setTimeout(function () { hero.classList.add("settled"); }, 3200);
+    var typed = $(".pg-typed", hero), caret = $(".pg-caret", hero);
+    var figs = $$(".pg-grid figure", hero), cartN = $(".pg-cart-n", hero);
+    var searches = [["56, 57", ["0056", "0057"]], ["60", ["0060"]], ["54, 58, 61", ["0054", "0058", "0061"]]];
+    var si = 0;
+    function demo() {
+      if (document.hidden || hero.getBoundingClientRect().bottom < 0) { setTimeout(demo, 1500); return; }
+      var s = searches[si++ % searches.length], text = s[0], i = 0;
+      caret.style.opacity = 1;
+      figs.forEach(function (f) { f.classList.remove("hit", "dim"); });
+      (function type() {
+        if (i <= text.length) { typed.textContent = text.slice(0, i++); setTimeout(type, 160); return; }
+        figs.forEach(function (f) { var hit = s[1].indexOf(f.dataset.n) > -1; f.classList.toggle("hit", hit); f.classList.toggle("dim", !hit); });
+        setTimeout(function () {
+          cartN.textContent = s[1].length + (s[1].length === 1 ? " photo" : " photos");
+          var c = cartN.parentNode; c.classList.add("bump"); setTimeout(function () { c.classList.remove("bump"); }, 450);
+        }, 650);
+        setTimeout(function () { typed.textContent = ""; figs.forEach(function (f) { f.classList.remove("hit", "dim"); }); }, 4200);
+        setTimeout(demo, 5000);
+      })();
+    }
+    setTimeout(demo, 2600);
+
+    // The gold words wave every few seconds.
+    var em = $("h1 em", hero);
+    if (em) setTimeout(function () {
+      $$(".w > span", em).forEach(function (s, i) { s.style.setProperty("--hop", (i * 0.1).toFixed(2) + "s"); });
+      setInterval(function () {
+        if (document.hidden || window.scrollY > window.innerHeight) return;
+        em.classList.remove("wave"); void em.offsetWidth; em.classList.add("wave");
+      }, 7000);
+    }, 3000);
+
+    // Chips drift against the mouse.
+    if (finePointer) hero.addEventListener("pointermove", function (e) {
+      var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+      $$(".float-chip", hero).forEach(function (c, i) {
+        var depth = [14, -18, 10][i] || 10;
+        c.style.setProperty("--fx", (x * depth).toFixed(1) + "px");
+        c.style.setProperty("--fy", (y * depth).toFixed(1) + "px");
+      });
+    });
+  }
+
+  // ---------- chaos to sorted ----------
+  var sorted = $(".sorted");
+  if (sorted) {
+    sorted.classList.add("is-scene");
+    var board = $(".sorted-board", sorted), notes = $$(".note", sorted), start = [];
+    layouts.push(function () {
+      notes.forEach(function (n) { n.style.transform = "none"; });
+      var b = board.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      start = notes.map(function (n, i) {
+        var r = n.getBoundingClientRect();
+        return {
+          // scatter around the board, but never over the heading on the left
+          x: Math.max((cx - (r.left + r.width / 2)) * 0.5 + (rand(i + 1) - 0.5) * b.width * 0.8, b.left - r.left - (window.innerWidth > 900 ? 30 : 0)),
+          y: (cy - (r.top + r.height / 2)) * 0.45 + (rand(i + 11) - 0.5) * b.height * 0.9,
+          r: (rand(i + 21) - 0.5) * 44
+        };
+      });
+    });
+    frames.push(function () {
+      var r = sorted.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = clamp(-r.top / Math.max(r.height - vh, 1), 0, 1);
+      notes.forEach(function (n, i) {
+        var s = start[i]; if (!s) return;
+        var k = ease(clamp((p * 1.4 - i * 0.05) / 0.7, 0, 1)), q = 1 - k;
+        n.style.transform = "translate(" + (s.x * q).toFixed(1) + "px," + (s.y * q).toFixed(1) + "px) rotate(" + (s.r * q).toFixed(2) + "deg)";
+        n.style.zIndex = String(k >= 1 ? 1 : 2 + notes.length - i);
+        n.style.setProperty("--k", k.toFixed(3));
+      });
+    });
+  }
+
+  // ---------- icons draw; cards stagger ----------
+  $$("svg.draw").forEach(function (svg) {
+    $$("path, rect", svg).forEach(function (p) { p.setAttribute("pathLength", "1"); });
+    if (!svg.closest(".reveal")) { svg.classList.add("reveal"); }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { svg.classList.add("in"); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(svg);
+  });
+
+  // ---------- dashboard: tilts flat, then goes live and counts up ----------
+  var dash = $(".dash");
+  if (dash) {
+    var tiles = $$(".tile b[data-count]", dash);
+    tiles.forEach(function (b) { b.textContent = (b.dataset.prefix || "") + "0"; });
+    frames.push(function () {
+      var r = dash.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var t = ease(clamp((vh - r.top) / (vh * 0.8), 0, 1)), q = 1 - t;
+      dash.style.transform = "translateY(" + (60 * q).toFixed(1) + "px) rotateX(" + (48 * q).toFixed(2) + "deg) scale(" + (0.9 + 0.1 * t).toFixed(3) + ")";
+    });
+    onVisible(dash, function () {
+      dash.classList.add("live");
+      tiles.forEach(function (b, i) {
+        var to = parseInt(b.dataset.count, 10), pre = b.dataset.prefix || "", t0 = null, ms = 1600 + i * 150;
+        function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+        setTimeout(function () {
+          requestAnimationFrame(function tick(t) {
+            if (!t0) t0 = t;
+            var k = Math.min((t - t0) / ms, 1);
+            b.textContent = pre + fmt(Math.round(to * ease(k)));
+            if (k < 1) requestAnimationFrame(tick);
+          });
+        }, 300 + i * 120);
+      });
+    }, 0.55);
+  }
+
+  // ---------- chat plays out ----------
+  var chat = $(".chat-body");
+  if (chat) {
+    var msgs = $$(".msg", chat);
+    msgs.forEach(function (m) { m.classList.add("wait"); });
+    onVisible(chat, function () {
+      var i = 0;
+      (function next() {
+        var m = msgs[i++]; if (!m) return;
+        if (m.classList.contains("in")) {
+          var dots = document.createElement("p");
+          dots.className = "msg in typing";
+          dots.setAttribute("aria-hidden", "true");
+          dots.innerHTML = "<i></i><i></i><i></i>";
+          chat.insertBefore(dots, m);
+          setTimeout(function () { dots.remove(); m.classList.remove("wait"); setTimeout(next, 700); }, 1000 + Math.min(m.textContent.length * 12, 900));
+        } else { m.classList.remove("wait"); setTimeout(next, 900); }
+      })();
+    }, 0.45);
+  }
+
+  // ---------- card tilt + glare ----------
+  if (finePointer) $$(".f-card, .kit-card").forEach(function (c) {
+    c.classList.add("glare");
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+      c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      c.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+      c.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg");
+    });
+    c.addEventListener("pointerleave", function () { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+  });
+
+  // ---------- aperture companion ----------
+  var comp = document.createElement("a");
+  comp.className = "aperture-buddy";
+  comp.href = "#pilot";
+  comp.setAttribute("aria-label", "Join the pilot");
+  var blades = "";
+  for (var b = 0; b < 6; b++) blades += '<path d="M24 24 L24 7 A17 17 0 0 1 38.7 15.5 Z" transform="rotate(' + (b * 60) + ' 24 24)"/>';
+  comp.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="ring"/><g class="blades">' + blades + '</g><circle cx="24" cy="24" r="6" class="hole"/></svg><span class="buddy-say" aria-hidden="true"></span>';
+  document.body.appendChild(comp);
+  var say = $(".buddy-say", comp), svgB = $(".blades", comp), hole = $(".hole", comp), sayTimer;
+  var lines = [
+    ["#sorted", "Keep scrolling. Watch it tidy up."],
+    ["#how", "Four steps. That's it."],
+    ["#parents", "Parents find their child in seconds."],
+    ["#tonight", "Sales, live, while you shoot."],
+    ["#assistant", "Just ask."],
+    ["#kit", "Print it all from admin."],
+    ["#pilot", "Ready when you are."]
+  ];
+  function speak(t) { say.textContent = t; comp.classList.add("talking"); clearTimeout(sayTimer); sayTimer = setTimeout(function () { comp.classList.remove("talking"); }, 2800); }
+  function snap() { comp.classList.remove("snap"); void comp.offsetWidth; comp.classList.add("snap"); }
+  lines.forEach(function (l) {
+    var el = $(l[0]); if (!el) return;
+    onVisible(el, function () { speak(l[1]); if (l[0] === "#pilot") snap(); }, l[0] === "#sorted" ? 0.15 : 0.35);
+  });
+  var lastY = window.scrollY, open = 0, idle;
+  frames.push(function () {
+    var y = window.scrollY, v = Math.abs(y - lastY); lastY = y;
+    comp.classList.toggle("shown", y > window.innerHeight * 0.6);
+    open += (clamp(v / 40, 0, 1) - open) * 0.35; // the aperture opens when you scroll fast
+    svgB.style.transform = "rotate(" + (y * 0.25).toFixed(1) + "deg)";
+    hole.setAttribute("r", (6 + open * 8).toFixed(2));
+    clearTimeout(idle);
+    idle = setTimeout(function () { open = 0; hole.setAttribute("r", "6"); }, 200);
+  });
+  comp.addEventListener("click", snap);
+
+  window.addEventListener("load", layout);
+  layout();
+})();

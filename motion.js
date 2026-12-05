@@ -78,7 +78,7 @@
   }
 
   // Page heroes on the service, blog and article pages: same word rise, softer.
-  $$(".service-hero, .blog-index-hero, .article-hero").forEach(function (ph) {
+  $$(".service-hero, .blog-index-hero, .article-hero, .p-hero-copy").forEach(function (ph) {
     var t = splitWords(ph.querySelector("h1"), 0.15, 0.06);
     $$(":scope > :not(h1)", ph).forEach(function (el, i) {
       el.classList.add("hero-in");
@@ -88,7 +88,7 @@
   });
 
   // ---------- what reveals on scroll ----------
-  var inHero = ".hero, .service-hero, .blog-index-hero, .article-hero";
+  var inHero = ".hero, .service-hero, .blog-index-hero, .article-hero, .p-hero, [data-motion-skip]";
   function notInHero(el) { return !el.closest(inHero); }
 
   // Section headings rise word by word.
