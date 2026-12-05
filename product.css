@@ -473,6 +473,13 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .adm-gw b { font-weight: 600; color: #f4efe6; }
 .adm-gw em { font-style: normal; color: rgba(244,239,230,.55); font-size: .72rem; }
 .adm-gw li:not(.on) .adm-pill { opacity: .7; }
+.adm-filters { margin-bottom: .9rem; }
+.adm-filters span::before { content: none; }
+.adm-filters span:last-child::before { content: "↓ "; }
+.adm-orders td, .adm-orders th { padding-right: .6rem; font-size: .74rem; }
+.adm-orders td:last-child { color: rgba(244,239,230,.6); }
+.adm-orders i { font-style: normal; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: #d9a27e; }
+.adm-orders i.ok { color: #b8c9a3; }
 .adm-dots { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); display: flex; gap: .4rem; }
 .adm-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(244,239,230,.25); transition: background .3s; }
 .adm-dots i.on { background: var(--gold); }
@@ -480,7 +487,7 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 @media (max-width: 900px) {
   .setup-wrap { grid-template-columns: 1fr; }
   .setup-wrap { gap: 1rem; }
-  .setup-steps { grid-template-columns: repeat(8, 1fr); gap: .25rem; }
+  .setup-steps { grid-template-columns: repeat(9, 1fr); gap: .25rem; }
   .setup-steps b, .setup-steps .on em { display: none; }
   .setup-steps button { grid-template-columns: 1fr; border-left: 0; border-top: 2px solid rgba(37,35,31,.12); padding: .6rem .3rem; text-align: center; }
   .setup-steps span { grid-row: auto; padding: 0; }
@@ -496,6 +503,12 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
   .adm-feed span { display: none; }
   .adm-gw li { grid-template-columns: 1fr auto; gap: .5rem; }
   .adm-gw em { display: none; }
+  .adm-orders th:nth-child(5), .adm-orders td:nth-child(5) { display: none; }
+  .adm-filters span:nth-child(2) { display: none; }
+  .adm-orders th { letter-spacing: .04em; }
+  .adm-orders td, .adm-orders th { padding-right: .35rem; }
+  .adm-live-row h4 { font-size: 1.05rem; }
+  .adm-live-row .adm-btn { white-space: nowrap; padding: .5rem .7rem; }
 }
 
 .motion .adm-panel.on > * { animation: admIn .6s cubic-bezier(.16,1,.3,1) both; }
