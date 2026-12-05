@@ -138,18 +138,19 @@
     <section class="setup section-pad" id="setup" aria-labelledby="setup-heading">
       <div class="section-intro">
         <p class="section-label">Admin walkthrough</p>
-        <h2 id="setup-heading">Set up an event <em>in seven screens.</em></h2>
+        <h2 id="setup-heading">Set up an event <em>in eight screens.</em></h2>
         <p class="setup-lead">This is the admin you use. Click a step, or watch the screens change by themselves.</p>
       </div>
       <div class="setup-wrap">
         <ol class="setup-steps" data-motion-skip>
-          <li class="on"><button type="button" data-step="0"><span>01</span><b>Add your brand and payments</b><em>Do this one time. Upload your logo, choose your colours and connect your Yoco account.</em></button></li>
-          <li><button type="button" data-step="1"><span>02</span><b>Create the event</b><em>Type the name, the date, the venue and the date when sales close.</em></button></li>
-          <li><button type="button" data-step="2"><span>03</span><b>Drop the event folder</b><em>Each subfolder becomes a category. Three photos upload at a time.</em></button></li>
-          <li><button type="button" data-step="3"><span>04</span><b>Set the prices</b><em>Use your default prices, or set special prices for this event.</em></button></li>
-          <li><button type="button" data-step="4"><span>05</span><b>Print and share</b><em>Make the QR code, the wall labels and the A3 contact sheets.</em></button></li>
-          <li><button type="button" data-step="5"><span>06</span><b>Go live</b><em>Open the gallery. Orders come in, and parents pay by card or cash.</em></button></li>
-          <li><button type="button" data-step="6"><span>07</span><b>Watch the analytics</b><em>See sales per hour, gallery visits and the health of the site, live on the night.</em></button></li>
+          <li class="on"><button type="button" data-step="0"><span>01</span><b>Add your brand</b><em>Do this one time. Upload your logo and choose your colours.</em></button></li>
+          <li><button type="button" data-step="1"><span>02</span><b>Connect your payment gateway</b><em>Do this one time. Connect your Yoco account today. More gateways, such as Payfast, Ozow and Paystack, are coming.</em></button></li>
+          <li><button type="button" data-step="2"><span>03</span><b>Create the event</b><em>Type the name, the date, the venue and the date when sales close.</em></button></li>
+          <li><button type="button" data-step="3"><span>04</span><b>Drop the event folder</b><em>Each subfolder becomes a category. Three photos upload at a time.</em></button></li>
+          <li><button type="button" data-step="4"><span>05</span><b>Set the prices</b><em>Use your default prices, or set special prices for this event.</em></button></li>
+          <li><button type="button" data-step="5"><span>06</span><b>Print and share</b><em>Make the QR code, the wall labels and the A3 contact sheets.</em></button></li>
+          <li><button type="button" data-step="6"><span>07</span><b>Go live</b><em>Open the gallery. Orders come in, and parents pay by card or cash.</em></button></li>
+          <li><button type="button" data-step="7"><span>08</span><b>Watch the analytics</b><em>See sales per hour, gallery visits and the health of the site, live on the night.</em></button></li>
         </ol>
 
         <p class="setup-caption" aria-hidden="true"></p>
@@ -160,16 +161,16 @@
               <img src="assets/scsc-logo-light.png" alt="" class="adm-logo" />
               <p>Overview</p>
               <span>Dashboard</span>
-              <span data-for="6">Analytics</span>
+              <span data-for="7">Analytics</span>
               <p>Events</p>
-              <span data-for="1 2 4 5">All events</span>
-              <span data-for="2">Upload</span>
+              <span data-for="2 3 5 6">All events</span>
+              <span data-for="3">Upload</span>
               <p>Sales</p>
-              <span data-for="5">Orders and sales</span>
+              <span data-for="6">Orders and sales</span>
               <p>Settings</p>
-              <span data-for="3">Packages</span>
+              <span data-for="4">Packages</span>
               <span data-for="0">Branding</span>
-              <span>Payments</span>
+              <span data-for="1">Payments</span>
             </aside>
 
             <div class="adm-main">
@@ -180,13 +181,27 @@
                   <div class="adm-drop"><img src="assets/scsc-logo-light.png" alt="" /><small>logo.png</small></div>
                   <div class="adm-swatches"><i style="background:#16140f"></i><i style="background:#c9a968" class="pick"></i><i style="background:#9e725d"></i><i style="background:#74765e"></i></div>
                 </div>
-                <h4>Yoco payments</h4>
-                <div class="adm-field"><label>Secret key</label><div class="adm-input">sk_live_••••••••••••••••</div></div>
-                <div class="adm-row"><span class="adm-pill ok">Connected</span><span class="adm-btn">Save</span></div>
+                <div class="adm-row"><span class="adm-note">Your logo goes on the gallery, the emails and the venue screens.</span><span class="adm-btn">Save</span></div>
+              </div>
+
+              <!-- 2 payment gateway -->
+              <div class="adm-panel" data-panel="1">
+                <h4>Payment gateways</h4>
+                <ul class="adm-gw">
+                  <li class="on"><b>Yoco</b><em>Card payments</em><span class="adm-pill ok">Connected</span></li>
+                  <li><b>Payfast</b><em>Card, Instant EFT</em><span class="adm-pill">Coming soon</span></li>
+                  <li><b>Ozow</b><em>Instant EFT</em><span class="adm-pill">Coming soon</span></li>
+                  <li><b>Paystack</b><em>Card, EFT</em><span class="adm-pill">Coming soon</span></li>
+                </ul>
+                <div class="adm-two">
+                  <div class="adm-field"><label>Yoco secret key</label><div class="adm-input"><span class="adm-type" data-text="sk_live_••••••••••••"></span></div></div>
+                  <div class="adm-field"><label>Payment mode</label><div class="adm-seg"><span>Test</span><span class="on">Production</span></div></div>
+                </div>
+                <p class="adm-note">Parents pay straight into your own account. You keep your own gateway fees and payouts.</p>
               </div>
 
               <!-- 2 create the event -->
-              <div class="adm-panel" data-panel="1">
+              <div class="adm-panel" data-panel="2">
                 <h4>New event</h4>
                 <div class="adm-field"><label>Event name</label><div class="adm-input"><span class="adm-type" data-text="Spring Dance Showcase 2026"></span></div></div>
                 <div class="adm-two">
@@ -198,7 +213,7 @@
               </div>
 
               <!-- 3 upload -->
-              <div class="adm-panel" data-panel="2">
+              <div class="adm-panel" data-panel="3">
                 <h4>Upload photos</h4>
                 <div class="adm-folder">Spring Dance Showcase 2026<small>4 folders · 612 photos</small></div>
                 <ul class="adm-up">
@@ -211,7 +226,7 @@
               </div>
 
               <!-- 4 prices -->
-              <div class="adm-panel" data-panel="3">
+              <div class="adm-panel" data-panel="4">
                 <h4>Pricing</h4>
                 <table class="adm-table">
                   <tr><th>Package</th><th>Price</th><th>Each</th></tr>
@@ -224,7 +239,7 @@
               </div>
 
               <!-- 5 print and share -->
-              <div class="adm-panel" data-panel="4">
+              <div class="adm-panel" data-panel="5">
                 <h4>Who can see this gallery</h4>
                 <div class="adm-share">
                   <svg class="adm-qr" viewBox="0 0 21 21"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(.8 .8) scale(.924)"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM9 5h3v2H9zM8 9h2v3H8zM12 9h3v2h-3zM17 9h3v2h-3zM10 13h2v2h-2zM14 13h2v3h-2zM9 17h3v3H9zM17 15h3v2h-3zM13 18h2v2h-2zM18 18h2v2h-2z"/></svg>
@@ -237,7 +252,7 @@
               </div>
 
               <!-- 6 live and tonight -->
-              <div class="adm-panel" data-panel="5">
+              <div class="adm-panel" data-panel="6">
                 <div class="adm-row adm-live-row"><h4>Orders</h4><span class="adm-pill live">Live</span></div>
                 <div class="adm-tiles">
                   <div><small>Orders</small><b data-count="38">0</b></div>
@@ -253,7 +268,7 @@
               </div>
 
               <!-- 7 analytics -->
-              <div class="adm-panel" data-panel="6">
+              <div class="adm-panel" data-panel="7">
                 <div class="adm-row adm-live-row"><h4>Analytics</h4><span class="adm-pill ok">All healthy</span></div>
                 <div class="adm-tiles adm-tiles-4">
                   <div><small>Revenue today</small><b data-count="7420" data-prefix="R">R0</b></div>
@@ -273,7 +288,7 @@
               </div>
             </div>
           </div>
-          <span class="adm-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="adm-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
     </section>
