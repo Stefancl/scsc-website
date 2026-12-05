@@ -33,6 +33,7 @@
     <nav class="nav" aria-label="Product navigation">
       <a href="#sorted">Why</a>
       <a href="#how">How it works</a>
+      <a href="#setup">Admin</a>
       <a href="#parents">For parents</a>
       <a href="#screens">Screens</a>
       <a href="#tonight">Event night</a>
@@ -131,6 +132,126 @@
           <p>When the event closes, every buyer gets an email with their downloads, and you get a summary of the night.</p>
         </li>
       </ol>
+    </section>
+
+    <!-- Admin walkthrough -->
+    <section class="setup section-pad" id="setup" aria-labelledby="setup-heading">
+      <div class="section-intro">
+        <p class="section-label">Admin walkthrough</p>
+        <h2 id="setup-heading">Set up an event <em>in six screens.</em></h2>
+        <p class="setup-lead">This is the admin you use. Click a step, or watch the screens change by themselves.</p>
+      </div>
+      <div class="setup-wrap">
+        <ol class="setup-steps" data-motion-skip>
+          <li class="on"><button type="button" data-step="0"><span>01</span><b>Add your brand and payments</b><em>Do this one time. Upload your logo, choose your colours and connect your Yoco account.</em></button></li>
+          <li><button type="button" data-step="1"><span>02</span><b>Create the event</b><em>Type the name, the date, the venue and the date when sales close.</em></button></li>
+          <li><button type="button" data-step="2"><span>03</span><b>Drop the event folder</b><em>Each subfolder becomes a category. Three photos upload at a time.</em></button></li>
+          <li><button type="button" data-step="3"><span>04</span><b>Set the prices</b><em>Use your default prices, or set special prices for this event.</em></button></li>
+          <li><button type="button" data-step="4"><span>05</span><b>Print and share</b><em>Make the QR code, the wall labels and the A3 contact sheets.</em></button></li>
+          <li><button type="button" data-step="5"><span>06</span><b>Go live and watch the night</b><em>Open the gallery. See orders, sales and visits as they come in.</em></button></li>
+        </ol>
+
+        <p class="setup-caption" aria-hidden="true"></p>
+        <div class="adm" aria-hidden="true" data-motion-skip>
+          <div class="adm-bar"><i></i><i></i><i></i><span class="adm-url">scsc.co.za/admin</span></div>
+          <div class="adm-body">
+            <aside class="adm-side">
+              <img src="assets/scsc-logo-light.png" alt="" class="adm-logo" />
+              <p>Events</p>
+              <span data-for="1 2 4 5">All events</span>
+              <span data-for="2">Upload</span>
+              <p>Sales</p>
+              <span data-for="5">Orders and sales</span>
+              <p>Settings</p>
+              <span data-for="3">Packages</span>
+              <span data-for="0">Branding</span>
+              <span>Payments</span>
+            </aside>
+
+            <div class="adm-main">
+              <!-- 1 brand and payments -->
+              <div class="adm-panel" data-panel="0">
+                <h4>Branding</h4>
+                <div class="adm-brand">
+                  <div class="adm-drop"><img src="assets/scsc-logo-light.png" alt="" /><small>logo.png</small></div>
+                  <div class="adm-swatches"><i style="background:#16140f"></i><i style="background:#c9a968" class="pick"></i><i style="background:#9e725d"></i><i style="background:#74765e"></i></div>
+                </div>
+                <h4>Yoco payments</h4>
+                <div class="adm-field"><label>Secret key</label><div class="adm-input">sk_live_••••••••••••••••</div></div>
+                <div class="adm-row"><span class="adm-pill ok">Connected</span><span class="adm-btn">Save</span></div>
+              </div>
+
+              <!-- 2 create the event -->
+              <div class="adm-panel" data-panel="1">
+                <h4>New event</h4>
+                <div class="adm-field"><label>Event name</label><div class="adm-input"><span class="adm-type" data-text="Spring Dance Showcase 2026"></span></div></div>
+                <div class="adm-two">
+                  <div class="adm-field"><label>Date</label><div class="adm-input"><span class="adm-type" data-text="14 Nov 2026"></span></div></div>
+                  <div class="adm-field"><label>Venue</label><div class="adm-input"><span class="adm-type" data-text="Town Hall"></span></div></div>
+                </div>
+                <div class="adm-field"><label>Sales end</label><div class="adm-input"><span class="adm-type" data-text="21 Nov 2026, 18:00"></span></div></div>
+                <div class="adm-row"><span class="adm-pill">Draft</span><span class="adm-btn">Create event</span></div>
+              </div>
+
+              <!-- 3 upload -->
+              <div class="adm-panel" data-panel="2">
+                <h4>Upload photos</h4>
+                <div class="adm-folder">Spring Dance Showcase 2026<small>4 folders · 612 photos</small></div>
+                <ul class="adm-up">
+                  <li><span>Ballet Grade 3</span><b style="--w:100%"></b><em>164</em></li>
+                  <li><span>Jazz Seniors</span><b style="--w:100%"></b><em>151</em></li>
+                  <li><span>Hip-hop Juniors</span><b style="--w:72%"></b><em>98</em></li>
+                  <li><span>Finale</span><b style="--w:18%"></b><em>27</em></li>
+                </ul>
+                <p class="adm-note">3 at a time. If the connection drops, drop the folder again to resume.</p>
+              </div>
+
+              <!-- 4 prices -->
+              <div class="adm-panel" data-panel="3">
+                <h4>Pricing</h4>
+                <table class="adm-table">
+                  <tr><th>Package</th><th>Price</th><th>Each</th></tr>
+                  <tr><td>1 photo</td><td>R60</td><td>R60</td></tr>
+                  <tr><td>5 photos</td><td>R250</td><td>R50</td></tr>
+                  <tr><td>10 photos</td><td>R400</td><td>R40</td></tr>
+                  <tr><td>All my dancer's photos</td><td>R650</td><td>Best</td></tr>
+                </table>
+                <div class="adm-row"><span class="adm-note">Parents see the saving against the single price.</span><span class="adm-btn">Save price</span></div>
+              </div>
+
+              <!-- 5 print and share -->
+              <div class="adm-panel" data-panel="4">
+                <h4>Who can see this gallery</h4>
+                <div class="adm-share">
+                  <svg class="adm-qr" viewBox="0 0 21 21"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(.8 .8) scale(.924)"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM9 5h3v2H9zM8 9h2v3H8zM12 9h3v2h-3zM17 9h3v2h-3zM10 13h2v2h-2zM14 13h2v3h-2zM9 17h3v3H9zM17 15h3v2h-3zM13 18h2v2h-2zM18 18h2v2h-2z"/></svg>
+                  <div>
+                    <span class="adm-pill ok">Passwordless QR</span>
+                    <p class="adm-note">Parents scan and open the gallery. Others still need the password.</p>
+                  </div>
+                </div>
+                <div class="adm-chips"><span>Download PNG</span><span>Wall labels</span><span>A3 contact sheets</span><span>Pricing poster</span></div>
+              </div>
+
+              <!-- 6 live and tonight -->
+              <div class="adm-panel" data-panel="5">
+                <div class="adm-row adm-live-row"><h4>Tonight</h4><span class="adm-pill live">Live</span></div>
+                <div class="adm-tiles">
+                  <div><small>Orders</small><b data-count="38">0</b></div>
+                  <div><small>Sales</small><b data-count="7420" data-prefix="R">R0</b></div>
+                  <div><small>Visits</small><b data-count="412">0</b></div>
+                </div>
+                <ul class="adm-feed">
+                  <li><span>SCSC-48213</span><em>5 photos · R250</em><i>Paid</i></li>
+                  <li><span>SCSC-48207</span><em>1 photo · R60</em><i>Paid</i></li>
+                  <li><span>SCSC-48199</span><em>10 photos · R400</em><i>Paid</i></li>
+                </ul>
+                <p class="adm-note">At the close, every buyer gets their photos by email.</p>
+              </div>
+            </div>
+          </div>
+          <span class="adm-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
     </section>
 
     <!-- For parents -->
