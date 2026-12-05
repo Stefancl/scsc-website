@@ -265,3 +265,7 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .product .logo-light { display: none; }
 .product .site-header:not(.scrolled) .logo-light { display: block; }
 .product .site-header:not(.scrolled) .logo-dark { display: none; }
+
+/* Pilot: what every pilot studio gets */
+.pilot-includes { list-style: none; padding: 0; margin: 0 auto 2.6rem; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.pilot-includes li { border: 1px solid rgba(201,169,104,.45); color: var(--white); padding: .55rem .9rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }

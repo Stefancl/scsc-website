@@ -192,7 +192,7 @@
     ["#parents", "Parents find their child in seconds."],
     ["#tonight", "Sales, live, while you shoot."],
     ["#assistant", "Just ask."],
-    ["#kit", "Print it all from admin."],
+    ["#kit", "Screens and prints, from admin."],
     ["#pilot", "Ready when you are."]
   ];
   function speak(t) { say.textContent = t; comp.classList.add("talking"); clearTimeout(sayTimer); sayTimer = setTimeout(function () { comp.classList.remove("talking"); }, 2800); }
