@@ -138,7 +138,7 @@
     <section class="setup section-pad" id="setup" aria-labelledby="setup-heading">
       <div class="section-intro">
         <p class="section-label">Admin walkthrough</p>
-        <h2 id="setup-heading">Set up an event <em>in six screens.</em></h2>
+        <h2 id="setup-heading">Set up an event <em>in seven screens.</em></h2>
         <p class="setup-lead">This is the admin you use. Click a step, or watch the screens change by themselves.</p>
       </div>
       <div class="setup-wrap">
@@ -148,7 +148,8 @@
           <li><button type="button" data-step="2"><span>03</span><b>Drop the event folder</b><em>Each subfolder becomes a category. Three photos upload at a time.</em></button></li>
           <li><button type="button" data-step="3"><span>04</span><b>Set the prices</b><em>Use your default prices, or set special prices for this event.</em></button></li>
           <li><button type="button" data-step="4"><span>05</span><b>Print and share</b><em>Make the QR code, the wall labels and the A3 contact sheets.</em></button></li>
-          <li><button type="button" data-step="5"><span>06</span><b>Go live and watch the night</b><em>Open the gallery. See orders, sales and visits as they come in.</em></button></li>
+          <li><button type="button" data-step="5"><span>06</span><b>Go live</b><em>Open the gallery. Orders come in, and parents pay by card or cash.</em></button></li>
+          <li><button type="button" data-step="6"><span>07</span><b>Watch the analytics</b><em>See sales per hour, gallery visits and the health of the site, live on the night.</em></button></li>
         </ol>
 
         <p class="setup-caption" aria-hidden="true"></p>
@@ -157,6 +158,9 @@
           <div class="adm-body">
             <aside class="adm-side">
               <img src="assets/scsc-logo-light.png" alt="" class="adm-logo" />
+              <p>Overview</p>
+              <span>Dashboard</span>
+              <span data-for="6">Analytics</span>
               <p>Events</p>
               <span data-for="1 2 4 5">All events</span>
               <span data-for="2">Upload</span>
@@ -234,7 +238,7 @@
 
               <!-- 6 live and tonight -->
               <div class="adm-panel" data-panel="5">
-                <div class="adm-row adm-live-row"><h4>Tonight</h4><span class="adm-pill live">Live</span></div>
+                <div class="adm-row adm-live-row"><h4>Orders</h4><span class="adm-pill live">Live</span></div>
                 <div class="adm-tiles">
                   <div><small>Orders</small><b data-count="38">0</b></div>
                   <div><small>Sales</small><b data-count="7420" data-prefix="R">R0</b></div>
@@ -247,9 +251,29 @@
                 </ul>
                 <p class="adm-note">At the close, every buyer gets their photos by email.</p>
               </div>
+
+              <!-- 7 analytics -->
+              <div class="adm-panel" data-panel="6">
+                <div class="adm-row adm-live-row"><h4>Analytics</h4><span class="adm-pill ok">All healthy</span></div>
+                <div class="adm-tiles adm-tiles-4">
+                  <div><small>Revenue today</small><b data-count="7420" data-prefix="R">R0</b></div>
+                  <div><small>Paid orders</small><b data-count="38">0</b></div>
+                  <div><small>Gallery visits</small><b data-count="412">0</b></div>
+                  <div><small>Paying now</small><b data-count="3">0</b></div>
+                </div>
+                <div class="adm-chart"><small>Sales per hour today</small>
+                  <div class="adm-bars"><i style="--h:8%"></i><i style="--h:14%"></i><i style="--h:22%"></i><i style="--h:18%"></i><i style="--h:35%"></i><i style="--h:62%"></i><i style="--h:100%"></i><i style="--h:84%"></i><i style="--h:57%"></i><i style="--h:40%"></i></div>
+                  <div class="adm-axis"><span>14:00</span><span>18:00</span><span>23:00</span></div>
+                </div>
+                <ul class="adm-health">
+                  <li><i></i>Database answering</li>
+                  <li><i></i>Last Yoco payment 2 min ago</li>
+                  <li><i></i>No email problems</li>
+                </ul>
+              </div>
             </div>
           </div>
-          <span class="adm-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="adm-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
     </section>

@@ -243,7 +243,7 @@
     ["#sorted", "Keep scrolling. Watch it tidy up."],
     ["#how", "Four steps. That's it."],
     ["#parents", "Parents find their child in seconds."],
-    ["#setup", "Six screens, then you sell."],
+    ["#setup", "Seven screens, then you sell."],
     ["#screens", "Every screen sells for you."],
     ["#tonight", "Sales, live, while you shoot."],
     ["#assistant", "Just ask."],
