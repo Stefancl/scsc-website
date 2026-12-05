@@ -160,20 +160,39 @@
     var next = 6, num = 60, tvOn = false;
     var tio = new IntersectionObserver(function (es) { tvOn = es[0].isIntersecting; }, { threshold: 0.2 });
     tio.observe(tv);
-    setInterval(function () {
-      if (!tvOn || document.hidden) return;
+    // The screen alternates: photo collage, new photos, then the description slide.
+    var dots = document.createElement("span");
+    dots.className = "tv-dots";
+    dots.innerHTML = "<i class='on'></i><i></i><i></i>";
+    $(".tv-screen", tv).appendChild(dots);
+    var step = 0, timer;
+    function newPhotos() {
       polas.forEach(function (p, i) {
         setTimeout(function () {
           p.classList.add("out");
           setTimeout(function () {
             $("img", p).src = src(pool[next++ % pool.length]);
             var n = ("000" + (num++)).slice(-4);
-            $("figcaption", p).textContent = "#" + n + " \u00b7 DSC_" + (7810 + num * 7);
-            p.classList.remove("out");
+            $("figcaption", p).textContent = "#" + n + " · DSC_" + (7810 + num * 7);
+            p.classList.toggle("out", false);
           }, 650);
         }, i * 140);
       });
-    }, 6500);
+    }
+    function show(k) {
+      step = k % 3;
+      tv.classList.toggle("info", step === 2);
+      if (step === 1) newPhotos();
+      $$("i", dots).forEach(function (d, i) { d.classList.toggle("on", i === step); });
+      clearTimeout(timer);
+      timer = setTimeout(tick, step === 2 ? 11000 : 6500);
+    }
+    function tick() {
+      if (!tvOn || document.hidden) { timer = setTimeout(tick, 1000); return; }
+      show(step + 1);
+    }
+    timer = setTimeout(tick, 6500);
+    tv.addEventListener("click", function () { show(step === 2 ? 0 : 2); });
   }
 
   // ---------- chat plays out ----------
@@ -224,6 +243,7 @@
     ["#sorted", "Keep scrolling. Watch it tidy up."],
     ["#how", "Four steps. That's it."],
     ["#parents", "Parents find their child in seconds."],
+    ["#setup", "Six screens, then you sell."],
     ["#screens", "Every screen sells for you."],
     ["#tonight", "Sales, live, while you shoot."],
     ["#assistant", "Just ask."],
@@ -251,3 +271,67 @@
   window.addEventListener("load", layout);
   layout();
 })();
+
+// Admin walkthrough: the step list switches the admin mockup. It works without motion too;
+// with motion it also changes step by itself while it is on screen, types fields and counts up.
+(function () {
+  "use strict";
+  var box = document.getElementById("setup");
+  if (!box) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll(".setup-steps li"));
+  var panels = Array.prototype.slice.call(box.querySelectorAll(".adm-panel"));
+  var side = Array.prototype.slice.call(box.querySelectorAll(".adm-side span"));
+  var dots = Array.prototype.slice.call(box.querySelectorAll(".adm-dots i"));
+  var moving = document.documentElement.classList.contains("motion") &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  var step = 0, timer, jobs = [], seen = false, held = false;
+
+  function later(fn, ms) { jobs.push(setTimeout(fn, ms)); }
+  function play(panel) {
+    jobs.forEach(clearTimeout); jobs = [];
+    var at = 250;
+    Array.prototype.slice.call(panel.querySelectorAll(".adm-type")).forEach(function (el) {
+      var text = el.getAttribute("data-text");
+      if (!moving) { el.textContent = text; return; }
+      el.textContent = ""; el.classList.add("typing");
+      text.split("").forEach(function (ch, i) { later(function () { el.textContent += ch; }, at + i * 45); });
+      at += text.length * 45 + 200;
+      later(function () { el.classList.remove("typing"); }, at);
+    });
+    Array.prototype.slice.call(panel.querySelectorAll("[data-count]")).forEach(function (el) {
+      var end = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "";
+      var show = function (v) { el.textContent = pre + Math.round(v).toLocaleString("en-ZA"); };
+      if (!moving) { show(end); return; }
+      for (var k = 0; k <= 30; k++) (function (k) { later(function () { show(end * (1 - Math.pow(1 - k / 30, 3))); }, 300 + k * 40); })(k);
+    });
+  }
+  function show(k) {
+    step = (k + panels.length) % panels.length;
+    items.forEach(function (li, i) { li.classList.toggle("on", i === step); });
+    var cap = box.querySelector(".setup-caption"), cur = items[step];
+    if (cap) cap.innerHTML = "<b>" + cur.querySelector("b").innerHTML + "</b>" + cur.querySelector("em").innerHTML;
+    panels.forEach(function (p, i) { p.classList.toggle("on", i === step); });
+    dots.forEach(function (d, i) { d.classList.toggle("on", i === step); });
+    side.forEach(function (s) { s.classList.toggle("on", (" " + (s.getAttribute("data-for") || "") + " ").indexOf(" " + step + " ") > -1); });
+    play(panels[step]);
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!moving || held) return;
+    timer = setTimeout(function () {
+      if (seen && !document.hidden) show(step + 1); else schedule();
+    }, 6000);
+  }
+  items.forEach(function (li, i) {
+    li.querySelector("button").addEventListener("click", function () { held = true; show(i); });
+  });
+  if (moving) {
+    new IntersectionObserver(function (es) {
+      var was = seen; seen = es[0].isIntersecting;
+      if (seen && !was) show(step);
+    }, { threshold: 0.35 }).observe(box.querySelector(".adm"));
+  }
+  show(0);
+})();
+
