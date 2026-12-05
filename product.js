@@ -142,6 +142,40 @@
     }, 0.55);
   }
 
+  // ---------- venue monitor: tilts upright, then photos change like the real player ----------
+  var tv = $(".tv");
+  if (tv) {
+    frames.push(function () {
+      var r = tv.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var t = ease(clamp((vh - r.top) / (vh * 0.85), 0, 1)), q = 1 - t;
+      tv.style.transform = "translateY(" + (70 * q).toFixed(1) + "px) rotateX(" + (36 * q).toFixed(2) + "deg) scale(" + (0.92 + 0.08 * t).toFixed(3) + ")";
+    });
+    var polas = $$(".pola", tv);
+    var pool = ["1511895426328-dc8714191300", "1530103862676-de8c9debad1d", "1490730141103-6cac27aaab94", "1461896836934-ffe607ba8211",
+      "1529156069898-49953e39b3ac", "1516627145497-ae6968895b74", "1506377247377-2a5b3b417ebb", "1504151932400-72d4384f04b3",
+      "1491013516836-7db643ee125a", "1500530855697-b586d89ba3ee", "1544005313-94ddf0286df2", "1494790108377-be9c29b29330"];
+    function src(id) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=420&q=70"; }
+    pool.forEach(function (id) { var im = new Image(); im.src = src(id); }); // warm the cache
+    var next = 6, num = 60, tvOn = false;
+    var tio = new IntersectionObserver(function (es) { tvOn = es[0].isIntersecting; }, { threshold: 0.2 });
+    tio.observe(tv);
+    setInterval(function () {
+      if (!tvOn || document.hidden) return;
+      polas.forEach(function (p, i) {
+        setTimeout(function () {
+          p.classList.add("out");
+          setTimeout(function () {
+            $("img", p).src = src(pool[next++ % pool.length]);
+            var n = ("000" + (num++)).slice(-4);
+            $("figcaption", p).textContent = "#" + n + " \u00b7 DSC_" + (7810 + num * 7);
+            p.classList.remove("out");
+          }, 650);
+        }, i * 140);
+      });
+    }, 6500);
+  }
+
   // ---------- chat plays out ----------
   var chat = $(".chat-body");
   if (chat) {
@@ -190,6 +224,7 @@
     ["#sorted", "Keep scrolling. Watch it tidy up."],
     ["#how", "Four steps. That's it."],
     ["#parents", "Parents find their child in seconds."],
+    ["#screens", "Every screen sells for you."],
     ["#tonight", "Sales, live, while you shoot."],
     ["#assistant", "Just ask."],
     ["#kit", "Screens and prints, from admin."],
