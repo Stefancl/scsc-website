@@ -337,3 +337,49 @@
   show(0);
 })();
 
+
+// Event types: each type button shows its words in the small gallery. It works without motion
+// too; with motion it also moves to the next type by itself while it is on screen.
+(function () {
+  "use strict";
+  var box = document.querySelector(".type-demo");
+  if (!box) return;
+  var buttons = Array.prototype.slice.call(box.querySelectorAll(".type-chips button"));
+  var data = Array.prototype.slice.call(box.querySelectorAll(".tg-data i"));
+  var card = box.querySelector(".tg");
+  var slots = Array.prototype.slice.call(card.querySelectorAll("[data-k]"));
+  var moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  var cur = 0, timer, swapTimer, visible = false, held = false;
+
+  function fill(i) {
+    var d = data[i];
+    slots.forEach(function (el) { el.textContent = d.getAttribute("data-" + el.getAttribute("data-k")); });
+    card.style.setProperty("--h", String((i * 47 + 20) % 360));
+  }
+  function show(i) {
+    cur = (i + data.length) % data.length;
+    buttons.forEach(function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+    clearTimeout(swapTimer);
+    if (!moving) { fill(cur); return; }
+    card.classList.add("swap");
+    swapTimer = setTimeout(function () { fill(cur); card.classList.remove("swap"); }, 300);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!moving) return;
+    timer = setTimeout(function () {
+      if (visible && !held && !document.hidden) show(cur + 1);
+      schedule();
+    }, 2600);
+  }
+  buttons.forEach(function (b, k) {
+    b.addEventListener("click", function () { show(k); held = true; clearTimeout(timer); setTimeout(function () { held = false; schedule(); }, 8000); });
+  });
+  box.addEventListener("mouseenter", function () { held = true; });
+  box.addEventListener("mouseleave", function () { held = false; });
+  if (moving) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
+    schedule();
+  }
+  show(0);
+})();
