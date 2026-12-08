@@ -352,16 +352,34 @@
   var tiles = Array.prototype.slice.call(card.querySelectorAll(".tg-grid i"));
   var hint = card.querySelector("[data-k=hint]");
   var result = card.querySelector(".tg-result");
+  var pool = JSON.parse(box.querySelector(".tg-data").getAttribute("data-pool") || "[]");
   var moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
   var cur = 0, jobs = [], visible = false, held = false, nextAt = 0;
 
   function later(fn, ms) { jobs.push(setTimeout(fn, ms)); }
-  function stop() { jobs.forEach(clearTimeout); jobs = []; card.classList.remove("swap", "tap", "scan", "found", "typing", "byNumber"); }
+  function stop() { jobs.forEach(clearTimeout); jobs = []; card.classList.remove("swap", "tap", "scan", "detect", "found", "typing", "byNumber"); }
   function fill(i) {
     var d = data[i];
     slots.forEach(function (el) { el.textContent = d.getAttribute("data-" + el.getAttribute("data-k")); });
     card.style.setProperty("--h", String((i * 47 + 20) % 360));
-    tiles.forEach(function (t, k) { t.classList.remove("hit"); t.setAttribute("data-n", String(40 + i * 6 + k).padStart(4, "0")); });
+    tiles.forEach(function (t, k) {
+      t.classList.remove("hit");
+      t.setAttribute("data-n", String(40 + i * 6 + k).padStart(4, "0"));
+      var same = !!data[i].getAttribute("data-find") && k === (i + 4) % 6;
+      var f = pool[(i * 5 + (same ? (i + 1) % 6 : k)) % pool.length], img = t.querySelector("img"), face = t.querySelector(".tg-face");
+      if (!f) return;
+      img.style.transform = same ? "scaleX(-1)" : "";
+      f = same ? [f[0], 100 - f[1], f[2], f[3]] : f;
+      var src = "https://images.unsplash.com/photo-" + f[0] + "?auto=format&fit=crop&w=320&h=240&q=70";
+      if (img.getAttribute("src") !== src) {
+        img.classList.remove("ok");
+        img.onload = function () { img.classList.add("ok"); };
+        img.src = src;
+      }
+      face.style.setProperty("--fx", f[1] + "%");
+      face.style.setProperty("--fy", f[2] + "%");
+      face.style.setProperty("--fs", f[3] + "%");
+    });
     result.textContent = "";
   }
   function find(i) {
@@ -369,18 +387,18 @@
     var hits = face ? [(i + 1) % 6, (i + 4) % 6] : [(i + 2) % 6];
     if (face) {
       later(function () { card.classList.add("tap"); }, 900);
-      later(function () { card.classList.remove("tap"); card.classList.add("scan"); }, 1150);
+      later(function () { card.classList.remove("tap"); card.classList.add("scan", "detect"); }, 1150);
     } else {
       var n = tiles[hits[0]].getAttribute("data-n");
       later(function () { card.classList.add("typing", "byNumber"); hint.textContent = ""; }, 900);
       n.split("").forEach(function (c, k) { later(function () { hint.textContent += c; }, 1050 + k * 140); });
     }
     later(function () {
-      card.classList.remove("scan");
+      card.classList.remove("scan", "detect");
       hits.forEach(function (k) { tiles[k].classList.add("hit"); });
       result.textContent = face ? hits.length + " photos found" : "Photo " + tiles[hits[0]].getAttribute("data-n");
       card.classList.add("found");
-    }, 2250);
+    }, 2500);
   }
   function show(i) {
     stop();
@@ -389,7 +407,7 @@
     if (!moving) { fill(cur); return; }
     card.classList.add("swap");
     later(function () { fill(cur); card.classList.remove("swap"); find(cur); }, 300);
-    nextAt = Date.now() + 5200;
+    nextAt = Date.now() + 5800;
   }
   function tick() {
     if (moving && visible && !held && !document.hidden && Date.now() >= nextAt) show(cur + 1);

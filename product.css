@@ -607,8 +607,6 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .tg-grid i { position: relative; transition: background 1s ease, opacity .4s ease, box-shadow .4s ease, transform .4s ease; }
 .tg.found .tg-grid i { opacity: .28; }
 .tg.found .tg-grid i.hit { opacity: 1; box-shadow: inset 0 0 0 2px var(--gold); transform: scale(1.03); }
-.tg-grid i.hit::after { content: ""; position: absolute; left: 38%; top: 22%; width: 24%; aspect-ratio: 1; border: 2px solid var(--gold); border-radius: 50%; opacity: 0; transition: opacity .4s ease .15s; }
-.tg.found .tg-grid i.hit::after { opacity: 1; }
 .tg.byNumber .tg-grid i.hit::after { content: attr(data-n); border: 0; border-radius: 0; width: auto; aspect-ratio: auto; left: .4rem; top: .4rem; padding: .1rem .35rem; background: var(--gold); color: var(--night); font-size: .62rem; font-weight: 700; font-style: normal; }
 .tg-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--gold); box-shadow: 0 0 18px 4px rgba(201,169,104,.55); opacity: 0; pointer-events: none; }
 .tg.scan .tg-scan { opacity: 1; animation: tgScan 1s ease-in-out forwards; }
@@ -618,3 +616,14 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .tg.typing .tg-search { border-color: var(--gold); color: #f4efe6; }
 .tg-result { margin: -.4rem 0 .8rem; min-height: 1.2em; font-size: .75rem; color: var(--gold); opacity: 0; transition: opacity .3s ease; }
 .tg.found .tg-result { opacity: 1; }
+
+.tg-grid i { overflow: hidden; }
+.tg-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.tg-grid img.ok { opacity: 1; }
+.tg-face { position: absolute; left: var(--fx, 50%); top: var(--fy, 40%); width: var(--fs, 30%); aspect-ratio: 1; transform: translate(-50%, -50%) scale(.6); border: 1.5px solid rgba(255,255,255,.85); opacity: 0; transition: opacity .25s ease, transform .35s ease, border-color .3s ease, border-radius .3s ease; z-index: 1; }
+.tg.detect .tg-face { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.tg.detect .tg-grid i:nth-child(3n+2) .tg-face { transition-delay: .3s; }
+.tg.detect .tg-grid i:nth-child(3n) .tg-face { transition-delay: .6s; }
+.tg.found .tg-grid i .tg-face { opacity: 0; transition-delay: 0s; }
+.tg.found .tg-grid i.hit .tg-face { opacity: 1; transform: translate(-50%, -50%) scale(1); border: 2px solid var(--gold); border-radius: 50%; }
+.tg.byNumber .tg-face { display: none; }
