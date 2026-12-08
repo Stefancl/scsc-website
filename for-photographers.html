@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
-  <link rel="stylesheet" href="product.css" />
+  <link rel="stylesheet" href="product.css?v=20261208" />
 </head>
 <body class="product">
   <header class="site-header" id="top">
@@ -37,7 +37,7 @@
       <a href="#types">Event types</a>
       <a href="#parents">For buyers</a>
       <a href="#screens">Screens</a>
-      <a href="#tonight">Event night</a>
+      <a href="#tonight">Dashboard</a>
       <a href="#kit">Event-day kit</a>
       <a href="#faq">FAQ</a>
       <a class="nav-cta" href="#pilot">Join the pilot</a>
@@ -118,7 +118,7 @@
           <span class="step-n">02</span>
           <svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5zM27 37v3M37 27h3"/></svg>
           <h3>Share it privately</h3>
-          <p>Each event gets its own password or a passwordless QR code. Print wall labels, a pricing poster and A3 contact sheets straight from admin.</p>
+          <p>Each event gets its own password or a passwordless QR code. Print wall labels, a pricing poster and contact sheets straight from admin.</p>
         </li>
         <li>
           <span class="step-n">03</span>
@@ -130,7 +130,7 @@
           <span class="step-n">04</span>
           <svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v24H6z"/><path d="M6 12l18 14 18-14"/></svg>
           <h3>Deliver automatically</h3>
-          <p>When the event closes, every buyer gets an email with their downloads, and you get a summary of the night.</p>
+          <p>When the event closes, every buyer gets an email with their downloads, and you get a summary of the sales.</p>
         </li>
       </ol>
     </section>
@@ -170,10 +170,10 @@
           <li><button type="button" data-step="4"><span>05</span><b>Edit the photos</b><em>Select many photos and edit them together, or open one photo in the editor.</em></button></li>
           <li><button type="button" data-step="5"><span>06</span><b>Run the quality check</b><em>See dark photos and doubtful crops before buyers do. It only warns. You decide.</em></button></li>
           <li><button type="button" data-step="6"><span>07</span><b>Set the prices</b><em>Use your default prices, or set special prices for this event.</em></button></li>
-          <li><button type="button" data-step="7"><span>08</span><b>Print and share</b><em>Make the QR code, the wall labels and the A3 contact sheets.</em></button></li>
+          <li><button type="button" data-step="7"><span>08</span><b>Print and share</b><em>Make the QR code, the wall labels and the contact sheets.</em></button></li>
           <li><button type="button" data-step="8"><span>09</span><b>Go live</b><em>Open the gallery. Orders come in, and buyers pay by card, EFT or cash.</em></button></li>
           <li><button type="button" data-step="9"><span>10</span><b>Manage orders and payments</b><em>Card and cash payments in one list. Add paper-form cash sales, resend download links and export to CSV.</em></button></li>
-          <li><button type="button" data-step="10"><span>11</span><b>Watch the analytics</b><em>See sales per hour, gallery visits and the health of the site, live on the night.</em></button></li>
+          <li><button type="button" data-step="10"><span>11</span><b>Watch the analytics</b><em>See sales per hour, gallery visits and the health of the site, live, every day.</em></button></li>
         </ol>
 
         <p class="setup-caption" aria-hidden="true"></p>
@@ -302,7 +302,7 @@
                     <p class="adm-note">Buyers scan and open the gallery. Others still need the password.</p>
                   </div>
                 </div>
-                <div class="adm-chips"><span>Download PNG</span><span>Wall labels</span><span>A3 contact sheets</span><span>Pricing poster</span></div>
+                <div class="adm-chips"><span>Download PNG</span><span>Wall labels</span><span>Contact sheets</span><span>Pricing poster</span></div>
               </div>
 
               <!-- 6 live and tonight -->
@@ -456,13 +456,13 @@
     <!-- Tonight dashboard -->
     <section class="tonight section-pad" id="tonight" aria-labelledby="tonight-heading">
       <div class="section-intro">
-        <p class="section-label">On the night</p>
-        <h2 id="tonight-heading">Know how the night is going, <em>live.</em></h2>
-        <p class="tonight-lead">The Tonight page shows sales, orders and gallery visits as they happen, with health checks that warn you before buyers notice anything.</p>
+        <p class="section-label">Sales dashboard</p>
+        <h2 id="tonight-heading">A dashboard for your sales, <em>live.</em></h2>
+        <p class="tonight-lead">The dashboard shows your sales analytics as they happen: revenue, orders, cash sales and gallery visits, with sales per hour. Use it on the event night and every day until sales close. Health checks warn you before buyers notice a problem.</p>
       </div>
       <div class="dash-stage" data-motion-skip>
-        <div class="dash" aria-label="Example Tonight dashboard with sample numbers" role="img">
-          <div class="dash-bar"><span>Tonight · Spring Dance Showcase</span><span class="dash-live">Live</span></div>
+        <div class="dash" aria-label="Example sales dashboard with sample numbers" role="img">
+          <div class="dash-bar"><span>Sales dashboard · Spring Dance Showcase</span><span class="dash-live">Live</span></div>
           <div class="dash-tiles">
             <div class="tile"><span>Sales</span><b data-count="4320" data-prefix="R ">R 4,320</b></div>
             <div class="tile"><span>Orders</span><b data-count="37">37</b></div>
@@ -486,17 +486,18 @@
       <div class="chat-copy">
         <p class="section-label">Run it by chat</p>
         <h2 id="chat-heading">Ask for it in a sentence. <em>It's done.</em></h2>
-        <p>The admin connects to Claude, so you can manage events in plain words: hide photos, edit photos as drafts, change prices, look up an order or resend a download link. Anything that emails customers or takes an event live asks you first.</p>
+        <p>SCSC Event Galleries connects to Claude, so you can edit photos and manage events in plain words. Brighten or fix the colour of many photos at once, compare before and after in the chat, then apply the edits to the gallery. You can also hide photos, change prices, look up an order or resend a download link. Edits stay drafts until you say apply. Anything that emails customers or takes an event live asks you first.</p>
+        <p class="chat-mcp"><b>MCP server</b> SCSC Event Galleries includes an MCP server, so it also works with other AI assistants that support MCP, such as ChatGPT.</p>
       </div>
-      <div class="chat-phone" data-motion-skip role="img" aria-label="Example conversation managing an event through Claude">
+      <div class="chat-phone" data-motion-skip role="img" aria-label="Example conversation editing photos and managing an event through Claude">
         <div class="chat-head"><span class="chat-avatar">C</span><div><strong>Claude · Event admin</strong><span>connected to your galleries</span></div></div>
         <div class="chat-body">
-          <p class="msg out">Hide 56, 57 and 137 in the spring dance showcase.</p>
+          <p class="msg out">Brighten 412 to 418 in the spring dance showcase, and make them a little warmer.</p>
+          <div class="msg in msg-media"><span>7 drafts are ready. Here is 412, before and after.</span><span class="msg-ba"><img class="before" src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=300&q=70" alt=""><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=300&q=70" alt=""></span></div>
+          <p class="msg out">Looks good. Apply them to the gallery.</p>
+          <p class="msg in">Done. Buyers now see the new versions. The originals stay in the history, so you can go back.</p>
+          <p class="msg out">Hide 56, 57 and 137.</p>
           <p class="msg in">Done. 3 photos hidden. Their numbers stay reserved, so the wall labels still match.</p>
-          <p class="msg out">How many orders came in tonight?</p>
-          <p class="msg in">37 orders so far: 28 paid online and 9 cash. 4 are still unpaid, and I'll remind them tomorrow.</p>
-          <p class="msg out">Brighten 412 to 418 a little.</p>
-          <p class="msg in">7 drafts are ready. Buyers see them only after you apply them.</p>
           <p class="msg out">Resend Mrs Jacobs her download link.</p>
           <p class="msg in">Here's a preview of the email to Mrs Jacobs. Shall I send it?</p>
         </div>
@@ -510,7 +511,7 @@
         <h2 id="kit-heading">Everything for the venue, <em>straight from admin.</em></h2>
       </div>
       <div class="kit-grid">
-        <article class="kit-card"><svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8zM26 26h8v8h-8z"/></svg><h3>A3 contact sheets</h3><p>Every category on numbered sheets, one at a time or as one combined PDF.</p></article>
+        <article class="kit-card"><svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8zM26 26h8v8h-8z"/></svg><h3>Contact sheets</h3><p>Every category on numbered sheets, one at a time or as one combined PDF. Choose the paper size (A5 to A2, US Letter, Legal or Tabloid), portrait or landscape.</p></article>
         <article class="kit-card"><svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28"/><path d="M16 16h6v6h-6zM26 26h6v6h-6zM26 16h6M16 32h6"/></svg><h3>Wall labels &amp; QR</h3><p>Labels with the event's QR code take buyers straight into the gallery.</p></article>
         <article class="kit-card"><svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="24"/><path d="M18 40h12M24 34v6"/><path d="M20 17l9 5-9 5z"/></svg><h3>Venue monitor displays</h3><p>A small player puts the event on any TV, with photo numbers and a QR code to buy. <a class="text-link" href="#screens">See the screens</a></p></article>
         <article class="kit-card"><svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 24h16M16 30h16M16 36h10"/></svg><h3>Pricing poster</h3><p>An A3 poster of your bundle prices that matches the gallery.</p></article>
@@ -561,7 +562,7 @@
         <li>Delivery at event close</li>
         <li>Venue monitor displays</li>
         <li>Contact sheets, wall labels and poster</li>
-        <li>Live Tonight sales page</li>
+        <li>Live sales analytics</li>
       </ul>
       <div class="hero-actions">
         <a class="button button-light" id="pilot-whatsapp" href="https://wa.me/27729656121?text=Hi%2C%20I%27m%20a%20photographer%20interested%20in%20the%20SCSC%20event%20gallery%20pilot." target="_blank" rel="noopener">Join the pilot on WhatsApp</a>
@@ -575,6 +576,6 @@
   </footer>
   <script src="script.js"></script>
   <script src="motion.js" defer></script>
-  <script src="product.js" defer></script>
+  <script src="product.js?v=20261208" defer></script>
 </body>
 </html>

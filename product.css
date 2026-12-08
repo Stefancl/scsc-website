@@ -570,3 +570,11 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 @media (max-width: 900px) { .editor { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .editor-points { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .adm-ba-after, .ba-after, .adm-ba-line, .ba-line { animation: none; } }
+
+/* Chat: before and after inside a message */
+.msg-media { display: flex; flex-direction: column; gap: .5rem; }
+.msg-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.msg-ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.msg-ba img.before { filter: brightness(.7) saturate(.55) contrast(.9); }
+.chat-copy > p.chat-mcp { margin-top: -1rem; font-size: .82rem; color: rgba(37,35,31,.65); }
+.chat-mcp b { display: inline-block; margin-right: .5rem; padding: .15rem .5rem; border: 1px solid var(--gold); color: #8a6d36; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
