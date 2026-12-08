@@ -337,3 +337,93 @@
   show(0);
 })();
 
+
+// Event types: each type button shows its words in the small gallery, then how a buyer finds
+// photos (face search button, or a photo number for types without face search). It works without
+// motion too; with motion it also moves to the next type by itself while it is on screen.
+(function () {
+  "use strict";
+  var box = document.querySelector(".type-demo");
+  if (!box) return;
+  var buttons = Array.prototype.slice.call(box.querySelectorAll(".type-chips button"));
+  var data = Array.prototype.slice.call(box.querySelectorAll(".tg-data i"));
+  var card = box.querySelector(".tg");
+  var slots = Array.prototype.slice.call(card.querySelectorAll("[data-k]"));
+  var tiles = Array.prototype.slice.call(card.querySelectorAll(".tg-grid i"));
+  var hint = card.querySelector("[data-k=hint]");
+  var result = card.querySelector(".tg-result");
+  var pool = JSON.parse(box.querySelector(".tg-data").getAttribute("data-pool") || "[]");
+  var moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  var cur = 0, jobs = [], visible = false, held = false, nextAt = 0;
+
+  function later(fn, ms) { jobs.push(setTimeout(fn, ms)); }
+  function stop() { jobs.forEach(clearTimeout); jobs = []; card.classList.remove("swap", "tap", "scan", "detect", "found", "typing", "byNumber"); }
+  function fill(i) {
+    var d = data[i];
+    slots.forEach(function (el) { el.textContent = d.getAttribute("data-" + el.getAttribute("data-k")); });
+    card.style.setProperty("--h", String((i * 47 + 20) % 360));
+    tiles.forEach(function (t, k) {
+      t.classList.remove("hit");
+      t.setAttribute("data-n", String(40 + i * 6 + k).padStart(4, "0"));
+      var same = !!data[i].getAttribute("data-find") && k === (i + 4) % 6;
+      var f = pool[(i * 5 + (same ? (i + 1) % 6 : k)) % pool.length], img = t.querySelector("img"), face = t.querySelector(".tg-face");
+      if (!f) return;
+      img.style.transform = same ? "scaleX(-1)" : "";
+      f = same ? [f[0], 100 - f[1], f[2], f[3]] : f;
+      var src = "https://images.unsplash.com/photo-" + f[0] + "?auto=format&fit=crop&w=320&h=240&q=70";
+      if (img.getAttribute("src") !== src) {
+        img.classList.remove("ok");
+        img.onload = function () { img.classList.add("ok"); };
+        img.src = src;
+      }
+      face.style.setProperty("--fx", f[1] + "%");
+      face.style.setProperty("--fy", f[2] + "%");
+      face.style.setProperty("--fs", f[3] + "%");
+    });
+    result.textContent = "";
+  }
+  function find(i) {
+    var face = !!data[i].getAttribute("data-find");
+    var hits = face ? [(i + 1) % 6, (i + 4) % 6] : [(i + 2) % 6];
+    if (face) {
+      later(function () { card.classList.add("tap"); }, 900);
+      later(function () { card.classList.remove("tap"); card.classList.add("scan", "detect"); }, 1150);
+    } else {
+      var n = tiles[hits[0]].getAttribute("data-n");
+      later(function () { card.classList.add("typing", "byNumber"); hint.textContent = ""; }, 900);
+      n.split("").forEach(function (c, k) { later(function () { hint.textContent += c; }, 1050 + k * 140); });
+    }
+    later(function () {
+      card.classList.remove("scan", "detect");
+      hits.forEach(function (k) { tiles[k].classList.add("hit"); });
+      result.textContent = face ? hits.length + " photos found" : "Photo " + tiles[hits[0]].getAttribute("data-n");
+      card.classList.add("found");
+    }, 2500);
+  }
+  function show(i) {
+    stop();
+    cur = (i + data.length) % data.length;
+    buttons.forEach(function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+    if (!moving) { fill(cur); return; }
+    card.classList.add("swap");
+    later(function () { fill(cur); card.classList.remove("swap"); find(cur); }, 300);
+    nextAt = Date.now() + 5800;
+  }
+  function tick() {
+    if (moving && visible && !held && !document.hidden && Date.now() >= nextAt) show(cur + 1);
+  }
+  buttons.forEach(function (b, k) {
+    b.addEventListener("click", function () { show(k); nextAt = Date.now() + 9000; });
+  });
+  box.addEventListener("mouseenter", function () { held = true; });
+  box.addEventListener("mouseleave", function () { held = false; nextAt = Math.max(nextAt, Date.now() + 1500); });
+  if (moving) {
+    new IntersectionObserver(function (es) {
+      var was = visible; visible = es[0].isIntersecting;
+      if (visible && !was) show(cur);
+    }, { threshold: 0.35 }).observe(box);
+    setInterval(tick, 250);
+  } else {
+    show(0);
+  }
+})();
