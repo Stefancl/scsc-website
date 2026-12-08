@@ -247,7 +247,7 @@
     ["#setup", "Eleven screens, then you sell."],
     ["#editor", "Edit first. Apply when ready."],
     ["#screens", "Every screen sells for you."],
-    ["#tonight", "Sales, live, while you shoot."],
+    ["#tonight", "Sales, live, every day."],
     ["#assistant", "Just ask."],
     ["#kit", "Screens and prints, from admin."],
     ["#pilot", "Ready when you are."]
