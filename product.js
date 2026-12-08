@@ -338,8 +338,9 @@
 })();
 
 
-// Event types: each type button shows its words in the small gallery. It works without motion
-// too; with motion it also moves to the next type by itself while it is on screen.
+// Event types: each type button shows its words in the small gallery, then how a buyer finds
+// photos (face search button, or a photo number for types without face search). It works without
+// motion too; with motion it also moves to the next type by itself while it is on screen.
 (function () {
   "use strict";
   var box = document.querySelector(".type-demo");
@@ -348,38 +349,63 @@
   var data = Array.prototype.slice.call(box.querySelectorAll(".tg-data i"));
   var card = box.querySelector(".tg");
   var slots = Array.prototype.slice.call(card.querySelectorAll("[data-k]"));
+  var tiles = Array.prototype.slice.call(card.querySelectorAll(".tg-grid i"));
+  var hint = card.querySelector("[data-k=hint]");
+  var result = card.querySelector(".tg-result");
   var moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
-  var cur = 0, timer, swapTimer, visible = false, held = false;
+  var cur = 0, jobs = [], visible = false, held = false, nextAt = 0;
 
+  function later(fn, ms) { jobs.push(setTimeout(fn, ms)); }
+  function stop() { jobs.forEach(clearTimeout); jobs = []; card.classList.remove("swap", "tap", "scan", "found", "typing", "byNumber"); }
   function fill(i) {
     var d = data[i];
     slots.forEach(function (el) { el.textContent = d.getAttribute("data-" + el.getAttribute("data-k")); });
     card.style.setProperty("--h", String((i * 47 + 20) % 360));
+    tiles.forEach(function (t, k) { t.classList.remove("hit"); t.setAttribute("data-n", String(40 + i * 6 + k).padStart(4, "0")); });
+    result.textContent = "";
+  }
+  function find(i) {
+    var face = !!data[i].getAttribute("data-find");
+    var hits = face ? [(i + 1) % 6, (i + 4) % 6] : [(i + 2) % 6];
+    if (face) {
+      later(function () { card.classList.add("tap"); }, 900);
+      later(function () { card.classList.remove("tap"); card.classList.add("scan"); }, 1150);
+    } else {
+      var n = tiles[hits[0]].getAttribute("data-n");
+      later(function () { card.classList.add("typing", "byNumber"); hint.textContent = ""; }, 900);
+      n.split("").forEach(function (c, k) { later(function () { hint.textContent += c; }, 1050 + k * 140); });
+    }
+    later(function () {
+      card.classList.remove("scan");
+      hits.forEach(function (k) { tiles[k].classList.add("hit"); });
+      result.textContent = face ? hits.length + " photos found" : "Photo " + tiles[hits[0]].getAttribute("data-n");
+      card.classList.add("found");
+    }, 2250);
   }
   function show(i) {
+    stop();
     cur = (i + data.length) % data.length;
     buttons.forEach(function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
-    clearTimeout(swapTimer);
     if (!moving) { fill(cur); return; }
     card.classList.add("swap");
-    swapTimer = setTimeout(function () { fill(cur); card.classList.remove("swap"); }, 300);
+    later(function () { fill(cur); card.classList.remove("swap"); find(cur); }, 300);
+    nextAt = Date.now() + 5200;
   }
-  function schedule() {
-    clearTimeout(timer);
-    if (!moving) return;
-    timer = setTimeout(function () {
-      if (visible && !held && !document.hidden) show(cur + 1);
-      schedule();
-    }, 2600);
+  function tick() {
+    if (moving && visible && !held && !document.hidden && Date.now() >= nextAt) show(cur + 1);
   }
   buttons.forEach(function (b, k) {
-    b.addEventListener("click", function () { show(k); held = true; clearTimeout(timer); setTimeout(function () { held = false; schedule(); }, 8000); });
+    b.addEventListener("click", function () { show(k); nextAt = Date.now() + 9000; });
   });
   box.addEventListener("mouseenter", function () { held = true; });
-  box.addEventListener("mouseleave", function () { held = false; });
+  box.addEventListener("mouseleave", function () { held = false; nextAt = Math.max(nextAt, Date.now() + 1500); });
   if (moving) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
-    schedule();
+    new IntersectionObserver(function (es) {
+      var was = visible; visible = es[0].isIntersecting;
+      if (visible && !was) show(cur);
+    }, { threshold: 0.35 }).observe(box);
+    setInterval(tick, 250);
+  } else {
+    show(0);
   }
-  show(0);
 })();

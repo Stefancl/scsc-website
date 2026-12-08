@@ -601,3 +601,20 @@ svg.draw { width: 44px; height: 44px; display: block; margin-top: 1.2rem; fill: 
 .chat-copy > p.chat-mcp { margin-top: -1rem; font-size: .82rem; color: rgba(37,35,31,.65); }
 .chat-mcp b { display: inline-block; margin-right: .5rem; padding: .15rem .5rem; border: 1px solid var(--gold); color: #8a6d36; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
 .type-note { margin: 1.6rem 0 0; max-width: 440px; font-size: .86rem; line-height: 1.6; color: rgba(37,35,31,.65); }
+
+/* Event type demo: the find step */
+.tg-grid { position: relative; }
+.tg-grid i { position: relative; transition: background 1s ease, opacity .4s ease, box-shadow .4s ease, transform .4s ease; }
+.tg.found .tg-grid i { opacity: .28; }
+.tg.found .tg-grid i.hit { opacity: 1; box-shadow: inset 0 0 0 2px var(--gold); transform: scale(1.03); }
+.tg-grid i.hit::after { content: ""; position: absolute; left: 38%; top: 22%; width: 24%; aspect-ratio: 1; border: 2px solid var(--gold); border-radius: 50%; opacity: 0; transition: opacity .4s ease .15s; }
+.tg.found .tg-grid i.hit::after { opacity: 1; }
+.tg.byNumber .tg-grid i.hit::after { content: attr(data-n); border: 0; border-radius: 0; width: auto; aspect-ratio: auto; left: .4rem; top: .4rem; padding: .1rem .35rem; background: var(--gold); color: var(--night); font-size: .62rem; font-weight: 700; font-style: normal; }
+.tg-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--gold); box-shadow: 0 0 18px 4px rgba(201,169,104,.55); opacity: 0; pointer-events: none; }
+.tg.scan .tg-scan { opacity: 1; animation: tgScan 1s ease-in-out forwards; }
+@keyframes tgScan { from { left: 0; } to { left: calc(100% - 3px); } }
+.tg-find { transition: transform .15s ease, box-shadow .15s ease; }
+.tg.tap .tg-find { transform: scale(.94); box-shadow: 0 0 0 6px rgba(201,169,104,.3); }
+.tg.typing .tg-search { border-color: var(--gold); color: #f4efe6; }
+.tg-result { margin: -.4rem 0 .8rem; min-height: 1.2em; font-size: .75rem; color: var(--gold); opacity: 0; transition: opacity .3s ease; }
+.tg.found .tg-result { opacity: 1; }
