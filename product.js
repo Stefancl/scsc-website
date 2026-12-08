@@ -242,8 +242,10 @@
   var lines = [
     ["#sorted", "Keep scrolling. Watch it tidy up."],
     ["#how", "Four steps. That's it."],
-    ["#parents", "Parents find their child in seconds."],
-    ["#setup", "Nine screens, then you sell."],
+    ["#parents", "Buyers find their photos in seconds."],
+    ["#types", "Pick the event type. The words follow."],
+    ["#setup", "Eleven screens, then you sell."],
+    ["#editor", "Edit first. Apply when ready."],
     ["#screens", "Every screen sells for you."],
     ["#tonight", "Sales, live, while you shoot."],
     ["#assistant", "Just ask."],
